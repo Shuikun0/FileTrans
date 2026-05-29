@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileTrans - 电脑传手机</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>FileTrans</h1>
+      <p class="subtitle">电脑↔手机互传：拖拽或链接下载到手机，手机也可扫码上传任意文件到电脑</p>
+    </header>
+
+    <section class="qr-panel card">
+      <div class="qr-wrap">
+        <img id="qr" width="140" height="140" alt="手机访问二维码" />
+      </div>
+      <div class="qr-info">
+        <p class="label">手机访问地址</p>
+        <a id="mobile-url" href="#" target="_blank" rel="noopener"></a>
+        <p class="hint">电脑和手机需连接同一 WiFi</p>
+      </div>
+    </section>
+
+    <section class="url-fetch card">
+      <p class="url-label">从链接下载</p>
+      <form id="url-form" class="url-form">
+        <input
+          id="url-input"
+          type="url"
+          class="url-input"
+          placeholder="粘贴文件直链，如 https://example.com/file.zip"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="url-submit" class="btn primary" type="submit">下载到手机</button>
+      </form>
+      <p class="hint url-hint">由本机代为下载，完成后手机端可下载；仅支持公网 http/https</p>
+    </section>
+
+    <section
+      id="dropzone"
+      class="dropzone card"
+      tabindex="0"
+    >
+      <div class="dropzone-inner">
+        <div class="icon">📁</div>
+        <p class="drop-title">拖拽文件到这里</p>
+        <p class="drop-sub">或点击选择文件；在页面按 ⌘V / Ctrl+V 可粘贴剪贴板图片</p>
+        <input id="file-input" type="file" multiple hidden />
+      </div>
+    </section>
+
+    <section id="upload-progress" class="progress-area hidden"></section>
+
+    <section class="files-section card">
+      <div class="files-header">
+        <h2>全部文件</h2>
+        <button id="refresh" class="btn ghost" type="button">刷新</button>
+      </div>
+      <ul id="file-list" class="file-list"></ul>
+      <p id="empty" class="empty">暂无文件，先上传一个吧</p>
+    </section>
+  </div>
+
+  <script>window.FileTransPage = "desktop";</script>
+  <script src="/app.js"></script>
+</body>
+</html>

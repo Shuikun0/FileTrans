@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>FileTrans - 手机端</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="mobile">
+  <div class="page">
+    <header class="header compact">
+      <h1>FileTrans</h1>
+      <p class="subtitle">上传文件到电脑，或下载电脑发来的文件</p>
+    </header>
+
+    <section class="mobile-upload card">
+      <h2 class="section-title">上传到电脑</h2>
+      <p class="section-desc">支持任意文件类型，可多选，单文件最大 500MB</p>
+      <div class="mobile-upload-btns">
+        <label class="btn primary upload-btn">
+          选择文件
+          <input
+            id="file-input"
+            type="file"
+            multiple
+            hidden
+          />
+        </label>
+        <label class="btn primary upload-btn secondary">
+          拍照
+          <input
+            id="camera-input"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            hidden
+          />
+        </label>
+      </div>
+      <p id="mobile-upload-status" class="mobile-upload-status"></p>
+    </section>
+
+    <section id="upload-progress" class="progress-area hidden"></section>
+
+    <section class="files-section card">
+      <h2 class="section-title">从电脑下载</h2>
+      <ul id="file-list" class="file-list mobile-list"></ul>
+      <p id="empty" class="empty">暂无文件，请在电脑端上传</p>
+    </section>
+
+    <button id="refresh" class="btn ghost full" type="button">刷新列表</button>
+  </div>
+
+  <script>window.FileTransPage = "mobile";</script>
+  <script src="/app.js"></script>
+</body>
+</html>
