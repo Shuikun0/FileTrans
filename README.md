@@ -21,7 +21,7 @@
 ### 安装与运行
 
 ```bash
-git clone https://github.com/<你的用户名>/FileTrans.git
+git clone https://github.com/Shuikun0/FileTrans.git
 cd FileTrans
 npm install
 npm start
@@ -74,12 +74,12 @@ npm run restart
 本地已初始化 Git。在 [GitHub 新建仓库](https://github.com/new) 名为 `FileTrans`（不要勾选 README），然后：
 
 ```bash
-git remote add origin https://github.com/<你的用户名>/FileTrans.git
+git remote add origin https://github.com/Shuikun0/FileTrans.git
 git push -u origin main
 ```
 
 推送后，打开仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。  
-约 1–2 分钟后访问：`https://<你的用户名>.github.io/FileTrans/`
+约 1–2 分钟后访问：**https://shuikun0.github.io/FileTrans/**
 
 若已安装 [GitHub CLI](https://cli.github.com/)，可一键完成：
 
